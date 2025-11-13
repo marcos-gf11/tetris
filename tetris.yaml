@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tetris
+  namespace: tetris-web
+  labels:
+    app: tetris
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tetris
+      role: tetris
+  template:
+    metadata:
+      labels:
+        app: tetris
+        role: tetris
+    spec:
+      containers:
+      - name: tetris
+        image: lrakai/tetris:hostname
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "250m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tetris
+  namespace: tetris-web
+  labels:
+    app: tetris
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP
+  selector:
+    app: tetris
+    role: tetris
